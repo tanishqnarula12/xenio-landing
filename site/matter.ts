@@ -34,7 +34,8 @@ vec4 live(vec4 p) {
   return p;
 }
 void main() {
-  float t = clamp(uT * 1.5 - aSeed.x * .5, 0., 1.);
+  float late = uWild > 0. ? .5 : .05; // without any straying a thing moves in one piece
+  float t = clamp(uT * (1. + late) - aSeed.x * late, 0., 1.);
   t = t * t * t * (t * (t * 6. - 15.) + 10.);
   vec4 a = live(aFrom), b = live(aTo), p = mix(a, b, t);
   float air = sin(3.14159 * t) * uWild;
@@ -55,7 +56,9 @@ void main() {
   float lit = clamp(p.w, 0., 1.) * uLight * mix(.62, 1.12, clamp(p.z + .5, 0., 1.)) * (1. + .5 * min(air, 1.));
   vec3 hue = mix(uKey, uRim, smoothstep(-.75, .75, p.x + (aSeed.y - .5) * .5));
   hue = mix(hue, uSpark, step(.9, aSeed.z) * .8);
-  vColor = mix(vec4(hue * lit, lit * .5), vec4(vec3(.03, .035, .05), 1.) * min(1., lit * 1.15), uInk);
+  float accent = smoothstep(1.15, 1.45, p.w);
+  hue = mix(hue, uSpark, accent);
+  vColor = mix(vec4(hue * lit, lit * .5), vec4(mix(vec3(.03, .035, .05), vec3(.17, .385, .918), accent), 1.) * min(1., lit * 1.15), uInk);
   gl_PointSize = uSize * near * (.75 + aSeed.y * .7);
 }`;
 const FRAG = `

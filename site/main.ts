@@ -76,7 +76,7 @@ const LOOKS: { shape: string; key: RGB; rim: RGB; spark: RGB; yaw?: number; wild
   { shape: "letters", ...COOL, wild: 0.5, wide: 2.75 },
   { shape: "phone", ...BLUE, yaw: -0.32, wild: 0.04, wide: 2.5 },
   { shape: "meeting", ...COOL, yaw: 0.2, wild: 0.6, wide: 2.75 },
-  { shape: "tree", ...COOL, yaw: -0.12, wild: 0.08, wide: 2.75 },
+  { shape: "pointers", ...COOL, yaw: -0.1, wild: 0, wide: 2.85, tall: 2.5 },
   { shape: "code", ...BLUE, yaw: 0.2, wild: 0.12, wide: 3.1 },
   { shape: "team", ...COOL, wild: 0.75, wide: 2.75 },
   { shape: "ask", ...COOL, yaw: 0.28, wild: 0.55, wide: 2.5, tall: 2.5 },
@@ -174,7 +174,7 @@ const desk = new Desk({
 void Promise.all([document.fonts.ready, new Promise((ok) => (document.readyState === "complete" ? ok(0) : addEventListener("load", ok, { once: true })))])
   .then(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))).then(() => desk.begin());
 /** the first screen, frame by frame: it lives while you are there and parts when you go on */
-let left = -1;
+let left = -1, away = false;
 function firstScreen(dt: number): void {
   if (born < 1) born = Math.min(1, born + dt / 1.5);
   desk.tick(dt);
@@ -282,9 +282,11 @@ if (!still) {
     burst *= Math.exp(-dt * 3);
     settled = clamp(settled + (answered ? dt : -dt) * 0.9);
     if (q !== painted || shown === -2) { painted = q; paint(); }
-    if (q < -0.9) firstScreen(dt);
-    else if (left !== 1) { // gone, however fast someone went past it
+    if (q < -0.9) { if (away) { away = false; left = -1; } firstScreen(dt); }
+    else if (!away) { // gone, however slowly or fast someone went past it: its grounds must not lie over the scenes
+      away = true;
       left = 1;
+      for (const w of gsap.getTweensOf(paint1)) w.progress(1); // a colour on its way arrives now
       desk.leave(1);
       groove();
       for (const ink of halves) for (const w of ink) rollTo(w, -1);

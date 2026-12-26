@@ -267,7 +267,7 @@ export class Desk {
       w.el.style.transform = p ? `translate3d(${(side * near * 90).toFixed(1)}vw, ${(near * (i % 2 ? 18 : -12)).toFixed(1)}vh, 0) rotate(${(side * near * 16).toFixed(1)}deg)` : "";
     });
     this.hand.style.visibility = p > 0.04 ? "hidden" : "";
-    if (p > 0.3 && this.working) { this.run++; this.working = false; this.press(false); }
+    if (p > 0.3 && this.working) { this.run++; this.working = false; this.press(false); this.ghost.textContent = "Tell this page what to do"; this.room.answer(""); this.room.figure("idle"); }
     if (p > 0.25 && this.room.music.playing) this.silence();
     if (p > 0.05) this.rest = Math.max(this.rest, 1.6);
   }

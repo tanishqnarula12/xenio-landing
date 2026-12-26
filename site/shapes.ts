@@ -1,7 +1,7 @@
 // What XENIO's points of light turn into on the landing page. Every shape is drawn by the same number of points, so any
 // of them can become any other; a shape's two moments (before, after) share their points, so windows really slide.
 // Units as for the figure: about one head height, +y up, +z to the viewer. A point is x, y, z and its light: 0..1, plus
-// 2 for a bar that moves with the music, plus 4 for a wave that runs outwards.
+// 2 for a bar that moves with the music, plus 4 for a wave that runs outwards; ACCENT is lit in full and in the one colour.
 
 import { buildBust } from "../src/agent/shape";
 
@@ -19,7 +19,7 @@ function seeded(seed: number): Rand {
   };
 }
 
-const TAU = Math.PI * 2;
+const TAU = Math.PI * 2, ACCENT = 1.6;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const at = (x: number, y: number, z = 0, s = 1): Move => ([px, py, pz, b]) => [px * s + x, py * s + y, pz * s + z, b];
 
@@ -88,14 +88,15 @@ class Drawing {
 
   /** Made in slices: whoever builds it decides how long to go on before the next frame. */
   *build(count: number, seed: number): Generator<void, Float32Array> {
-    const r = seeded(seed), out = new Float32Array(count * 4), all = this.parts.reduce((n, [s]) => n + s, 0);
+    const out = new Float32Array(count * 4), all = this.parts.reduce((n, [s]) => n + s, 0);
     // the points are dealt in a shuffled order, the same for both moments of a shape
     const order = new Uint32Array(count);
     for (let i = 0; i < count; i++) order[i] = i;
     const deal = seeded(seed + 1);
     for (let i = count - 1; i > 0; i--) { const j = Math.floor(deal() * (i + 1)); const o = order[i]!; order[i] = order[j]!; order[j] = o; }
     let i = 0, upTo = 0;
-    for (const [share, f] of this.parts) {
+    for (const [k, [share, f]] of this.parts.entries()) {
+      const r = seeded(seed * 53 + k); // each part has its own chance, so a change in one never stirs the others
       upTo += share;
       for (const end = Math.round((upTo / all) * count); i < end; i++) { out.set(f(r), order[i]! * 4); if (i % 1500 === 0) yield; }
     }
@@ -232,15 +233,23 @@ function meeting(p: number): Drawing {
   return d;
 }
 
-/** A problem as interviews ask it: a tree, and then the way through it. */
-function tree(solved: number): Drawing {
-  const d = new Drawing(), way = [0, 1, 4, 9], place = (n: number): [number, number] => { const level = Math.floor(Math.log2(n + 1)), k = n - (2 ** level - 1); return [((k + 0.5) / 2 ** level - 0.5) * 2.5, 0.92 - level * 0.62]; };
-  for (let n = 0; n < 15; n++) {
-    const [x, y] = place(n), on = solved && way.includes(n), big = n < 7 ? 0.135 : 0.1;
-    if (n) { const [px, py] = place((n - 1) >> 1), l = Math.hypot(px - x, py - y), ux = (px - x) / l, uy = (py - y) / l; d.line(on ? 4.5 : 2.2, x + ux * big, y + uy * big, px - ux * 0.135, py - uy * 0.135, on ? 1 : solved ? 0.32 : 0.6, on ? 0.035 : 0.01); }
-    d.within(at(x, y), () => { d.ring(2.6, big, on ? 1 : solved ? 0.4 : 0.9, 0.014).disc(on ? 4 : 1.2, big * 0.86, on ? 0.95 : 0.2); });
-  }
-  return d;
+/** Two pointers, as it teaches them: a sorted row, one arrow at each end; then both have walked in to the pair that fits.
+ *  Every part keeps its points in both moments, so the arrows walk and nothing else stirs. */
+function pointers(met: number): Drawing {
+  const d = new Drawing(), high = [0.34, 0.5, 0.68, 0.86, 1.02, 1.2, 1.4, 1.6], wide = 0.225, floor = -0.58, x = (i: number) => (i - 3.5) * 0.325;
+  high.forEach((h, i) => {
+    const found = i === 2 || i === 5;
+    d.within(at(x(i), floor + h / 2), () => {
+      d.box(1.5 + h * 1.9, wide, h, 0.035, found && met ? ACCENT : met ? 0.5 : 1, 0, 0.014);
+      if (found) d.put(5 + h * 11, (r) => [(r() - 0.5) * (wide - 0.03), -h / 2 + 0.012 + r() * (met ? h - 0.024 : 0.012), 0, met ? ACCENT : 0.9]); // they fill from the bottom, like a glass
+    });
+  });
+  const l = met ? x(2) : x(0), r = met ? x(5) : x(7), foot = floor - 0.42;
+  for (const px of [l, r]) d.within(at(px, floor - 0.1), () => {
+    d.put(5, (rnd) => { const v = rnd(); return [(rnd() - 0.5) * 0.2 * v, -0.15 * v, 0, ACCENT]; }); // the arrow's head points up at its bar
+    d.line(2.4, 0, -0.14, 0, -0.32, ACCENT, 0.034);
+  });
+  return d.line(4.5, l - 0.017, foot, r + 0.017, foot, ACCENT, 0.034); // and what joins them grows short
 }
 
 /** Code: loose lines; then in order, and checked. */
@@ -313,6 +322,6 @@ export const SHAPES: Record<string, [() => Drawing, () => Drawing]> = {
   bust: [bust, bust], dust: [dust, dust], name: [scattered, named],
   windows: [() => windows(0), () => windows(1)], day: [() => clock(7, 20), () => clock(10, 0)], music: [song, song],
   mail: [() => letter(0), () => letter(1)], letters: [() => planes(0), () => planes(1)], phone: [() => phone(0), () => phone(1)],
-  meeting: [() => meeting(0), () => meeting(1)], tree: [() => tree(0), () => tree(1)], code: [() => code(0), () => code(1)],
+  meeting: [() => meeting(0), () => meeting(1)], pointers: [() => pointers(0), () => pointers(1)], code: [() => code(0), () => code(1)],
   team: [() => team(0), () => team(1)], ask: [() => ask(0), () => ask(1)],
 };
