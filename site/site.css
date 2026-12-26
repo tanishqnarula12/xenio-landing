@@ -38,8 +38,7 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.5rem); }
 .nav__links a { position: relative; padding: 9px 13px; color: #c3c5ce; transition: color 200ms; } .nav__links [aria-current] { color: #fff; }
 .nav__mark { position: absolute; inset: 0; background: rgb(255 255 255 / 0.13); opacity: 0; clip-path: inset(0 100% 0 0 round 99px); transition: clip-path 420ms var(--out), opacity 200ms; }
 .nav__end { display: flex; align-items: center; gap: 4px; justify-self: end; }
-.nav__sound, .nav__more { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: #c3c5ce; transition: color 160ms, background-color 160ms, transform 140ms var(--out); }
-.nav__sound[aria-pressed="true"] { color: var(--xenon); }
+.nav__more { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: #c3c5ce; transition: color 160ms, background-color 160ms, transform 140ms var(--out); }
 .nav__git { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; margin-right: 6px; border-radius: 999px; font-size: 0.9375rem; font-weight: 500; transition: background-color 160ms; } .nav__git svg { width: 20px; height: 20px; }
 .nav__more { display: none; gap: 0; align-content: center; color: inherit; } .nav__more i { width: 19px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 320ms var(--out); } .nav__more i:first-child { transform: translateY(-3px); } .nav__more i:last-child { transform: translateY(3px); }
 .is-menu .nav__more i:first-child { transform: translateY(1px) rotate(45deg); } .is-menu .nav__more i:last-child { transform: translateY(-1px) rotate(-45deg); }
@@ -53,13 +52,13 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.5rem); }
 .btn--small { min-height: 38px; padding: 0 17px; font-size: 0.9375rem; }
 .btn--quiet { background: rgb(255 255 255 / 0.1); color: var(--ink); }
 .btn--dark { background: #0b0c0e; color: #fff; }
-.btn:active, .nav__sound:active, .install__copy:active { transform: scale(0.97); }
+.btn:active, .install__copy:active { transform: scale(0.97); }
 .link { display: inline-flex; align-items: center; gap: 9px; font-weight: 500; text-decoration: none; color: var(--ink); min-height: 44px; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1px no-repeat; transition: background-size 260ms var(--out); }
 .link--go { margin-top: 26px; background-size: 100% 1px; }
 /* over a bright first screen the bar is written in ink */
-.nav:not(.is-small) { opacity: var(--dip, 1); } .is-bright .nav:not(.is-small) { color: #0b0c0e; } .is-bright .nav:not(.is-small) :is(.nav__links a, .nav__sound) { color: #22252c; } .is-bright .nav:not(.is-small) .btn { background: #0b0c0e; color: #fff; } .is-bright .nav:not(.is-small) .nav__mark { background: rgb(11 12 14 / 0.1); }
+.nav:not(.is-small) { opacity: var(--dip, 1); } .is-bright .nav:not(.is-small) { color: #0b0c0e; } .is-bright .nav:not(.is-small) .nav__links a { color: #22252c; } .is-bright .nav:not(.is-small) .btn { background: #0b0c0e; color: #fff; } .is-bright .nav:not(.is-small) .nav__mark { background: rgb(11 12 14 / 0.1); }
 @media (hover: hover) and (pointer: fine) {
-  .nav__links a:hover { color: #fff; } .nav__git:hover, .nav__sound:hover { color: #fff; background: rgb(255 255 255 / 0.1); } .nav__brand:hover svg { transform: rotate(180deg); }
+  .nav__links a:hover { color: #fff; } .nav__git:hover { color: #fff; background: rgb(255 255 255 / 0.1); } .nav__brand:hover svg { transform: rotate(180deg); }
   .btn:hover { background: #fff; } .btn--quiet:hover { background: rgb(255 255 255 / 0.17); } .btn--dark:hover { background: #26282e; }
   .link:hover { background-size: 100% 1px; } .link--go:hover { background-size: 0 1px; }
 }
@@ -233,7 +232,7 @@ main { display: block; position: relative; z-index: 1; background: var(--ground)
 @media (hover: hover) and (pointer: fine) { .foot nav a:hover { background-size: 100% 1.5px; } }
 @media (min-width: 901px) and (min-height: 640px) { .moves .foot { position: sticky; bottom: 0; min-height: calc(100svh + 4px); } }
 
-@media (max-width: 1080px) { .nav__links { display: none; } .nav { grid-template-columns: 1fr auto; } .nav__more { display: grid; } .nav__sound { display: none; } .nav.is-small { --pull: 0px; } }
+@media (max-width: 1080px) { .nav__links { display: none; } .nav { grid-template-columns: 1fr auto; } .nav__more { display: grid; } .nav.is-small { --pull: 0px; } }
 @media (max-width: 900px) {
   :root { --edge: 20px; } .nav { --side: 14px; top: 10px; } .nav:not(.is-small, .nav--page) .nav__brand { transform: translateX(6px); }
   body { font-size: 1rem; }

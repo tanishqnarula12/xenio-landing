@@ -10,7 +10,7 @@ import { Desk } from "./desk";
 import { Tune } from "./tune";
 import { Matter, type Look, type Scene } from "./matter";
 import { Stage } from "./stage";
-import { Ear, LINES, Voice, type Line } from "./voice";
+import { Ear } from "./ear";
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = <T extends HTMLElement>(q: string, from: ParentNode = document) => from.querySelector<T>(q)!;
@@ -26,7 +26,6 @@ if (!still) root.classList.add("moves");
 const wait = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
 
 const stage = new Stage($("#slot-top"), still);
-const voice = new Voice();
 const matter = still ? null : new Matter($<HTMLCanvasElement>("#matter"));
 
 /* ---- scrolling glides, so nothing jumps with the wheel ----------------------------------------------------------------- */
@@ -192,7 +191,7 @@ function firstScreen(dt: number): void {
 }
 
 function sceneAt(): Scene | null {
-  const base = { light: 1, beat: voice.level() * 1.4 + burst, ink: 0, x: place.x, y: place.y };
+  const base = { light: 1, beat: burst, ink: 0, x: place.x, y: place.y };
   if (q < 0) {
     const t = part(q, -0.86, -0.04), light = part(q, -1.03, -0.88);
     if (light <= 0) return null;
@@ -351,53 +350,38 @@ sheet.addEventListener("click", (e) => { if ((e.target as Element).closest("a"))
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.inert) { menu(false); more.focus(); } });
 whereAmI();
 
-/* ---- its voice --------------------------------------------------------------------------------------------------------- */
+/* ---- what it answers, word by word -------------------------------------------------------------------------------------- */
+const LINES = {
+  heard: "I heard you. Install me, and next time, I’ll do it.",
+  ask: "That deletes 214 files for good. Shall I?",
+  yes: "Okay. They’re gone.",
+  no: "Good. I kept them all.",
+};
+type Line = keyof typeof LINES;
 let run = 0;
-/** Speaks a line and lights its words as they are said; in silence at reading speed. */
-async function speak(line: Line, into: HTMLElement, mine: number): Promise<void> {
-  const words = LINES[line].split(" "), all = words.reduce((n, w) => n + w.length + 2, 0);
+/** Lights the words of a line at reading speed. */
+async function say(line: Line, into: HTMLElement, mine: number): Promise<void> {
+  const words = LINES[line].split(" ");
   into.replaceChildren(...words.flatMap((w) => { const s = document.createElement("i"); s.textContent = w; return [s, " "]; }));
   into.parentElement!.classList.add("is-live");
-  let over = !voice.on;
-  const seconds = await voice.say(line, () => { over = true; });
-  if (!seconds) over = true;
   for (const [i, s] of $$("i", into).entries()) {
     if (mine !== run) break;
     s.classList.add("is-said");
-    await wait(((words[i]!.length + 2) / all) * (seconds ? seconds * 940 : words.length * 110));
+    await wait(((words[i]!.length + 2) / 6) * 85);
   }
-  while (!over && mine === run) await wait(60);
   into.parentElement!.classList.remove("is-live");
 }
-function arrive(now: number): void { // a new verb: it says its own line, if you let it speak
-  if (stage.home && now >= 0) hush();
-  if (now < 0) return;
-  const mine = ++run;
-  voice.stop();
-  if (voice.on) void wait(350).then(() => { if (mine === run && !(now === LAST && answered)) void speak(beats[now]!.dataset.verb as Line, $("[data-line]", beats[now]), mine); });
-}
+function arrive(now: number): void { if (stage.home && now >= 0) hush(); if (now >= 0) run++; }
 async function caption(line: Line): Promise<void> {
   const mine = ++run;
   speaking = mine;
   desk.hold();
-  hers = "";
-  stage.listen(voice.level);
-  stage.show("speaking");
-  await speak(line, said, mine);
+  figureIs("speaking");
+  await say(line, said, mine);
   if (mine !== run) return;
   await wait(1100);
   if (mine === run) { speaking = -1; figureIs("idle"); }
 }
-const sound = $("#sound");
-function showSound(): void {
-  sound.setAttribute("aria-pressed", String(voice.on));
-  sound.title = `XENIO's voice: ${voice.on ? "on" : "off"}`;
-  $("use", sound).setAttribute("href", voice.on ? "#i-sound" : "#i-mute");
-}
-sound.addEventListener("click", () => {
-  if (voice.on) { voice.mute(); showSound(); return; }
-  void voice.allow().then(() => { showSound(); if (shown >= 0) arrive(shown); else if (scrollY < innerHeight / 2) void caption("hello"); });
-});
 
 /* ---- you talk, and it listens: only loudness, only here ------------------------------------------------------------------ */
 const ear = new Ear();
@@ -418,9 +402,6 @@ talk.setAttribute("aria-pressed", "false");
 talk.addEventListener("click", async () => {
   if (listening) return hush();
   const mine = ++run;
-  voice.stop();
-  await voice.allow();
-  showSound();
   try { await ear.open(); } catch { tell("Your browser did not give the page a microphone."); return; }
   if (mine !== run) return ear.close();
   talk.setAttribute("aria-pressed", "true");
@@ -451,7 +432,7 @@ allow.addEventListener("click", (e) => {
   answered = what !== "again";
   allow.dataset.said = answered ? what : "";
   $(".allow__after span", allow).textContent = what === "yes" ? "214 files deleted" : "Nothing was deleted";
-  void speak((answered ? what : "ask") as Line, words, mine);
+  void say((answered ? what : "ask") as Line, words, mine);
 });
 
 /* ---- install: the line for this computer ------------------------------------------------------------------------------- */
@@ -494,7 +475,6 @@ async function copy(button: HTMLElement): Promise<void> {
   hush();
   const mine = ++run;
   stage.show("done");
-  if (voice.on) void voice.say("copied", () => {});
   setTimeout(() => { if (mine === run) stage.show("idle"); }, 2200);
   setTimeout(() => { button.classList.remove("is-done"); button.innerHTML = `${icon("copy")}<span>Copy</span>`; }, 2400);
 }

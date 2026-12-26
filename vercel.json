@@ -45,7 +45,7 @@
       ]
     },
     {
-      "source": "/(voice|img)/(.*)",
+      "source": "/img/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

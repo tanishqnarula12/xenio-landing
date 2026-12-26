@@ -23,7 +23,7 @@ It needs Node 22 or later. There is no server, no account and no tracking.
 | `site/index.html`, `site/site.css` | the page itself |
 | `site/desk.ts` | the first screen: windows, cursor and commands |
 | `site/tune.ts` | the evening mix, played note by note, and its beat |
-| `site/main.ts` | scrolling, scenes, voice and install lines |
+| `site/main.ts` | scrolling, scenes and install lines |
 | `site/matter.ts`, `site/shapes.ts` | the points that turn into windows, letters and a phone |
 | `src/` | XENIO's figure, copied unchanged from the app (`ui/src` there) |
 
