@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XENIO: the AI that uses your computer for you</title>
+<meta name="description" content="XENIO is an open source AI for Mac, Windows and Linux. It hears you, uses your apps, talks back, and asks before anything risky. One line installs it, and it is free to start.">
+<meta name="theme-color" content="#090a0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XENIO: the AI that uses your computer for you">
+<meta property="og:description" content="Say it, and it's done. Open source, for Mac, Windows and Linux.">
+<meta property="og:url" content="%SITE%">
+<meta property="og:site_name" content="XENIO">
+<meta property="og:image" content="%SITE%img/share.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="XENIO, an AI assistant for your computer">
+<link rel="canonical" href="%SITE%">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XENIO","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 26 or later, Windows 10, Windows 11, Linux","description":"An open source AI that hears you, uses your computer's apps, talks back, and asks before anything risky.","url":"%SITE%","image":"%SITE%img/share.png","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tanishq Narula","url":"https://github.com/tanishqnarula12"},"sameAs":["https://github.com/tanishqnarula12/Xenio"]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<!-- icons -->
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="XENIO, to the top"><svg aria-hidden="true"><use href="#i-x"/></svg><span>XENIO</span></a>
+  <nav class="nav__links" id="links" aria-label="Page">
+    <i class="nav__mark" aria-hidden="true"></i>
+    <a href="#does">What it does</a><a href="#job">War Room</a><a href="#code">XENIO Code</a><a href="#all">Everything</a><a href="#where">Mac, Windows, Linux</a>
+  </nav>
+  <div class="nav__end">
+    <button class="nav__sound" id="sound" type="button" aria-pressed="false" aria-label="XENIO's voice" title="XENIO's voice: off"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
+    <a class="nav__git" href="https://github.com/tanishqnarula12/Xenio" aria-label="XENIO on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+    <a class="btn btn--small" href="#install">Install</a>
+    <button class="nav__more" id="more" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" inert>
+  <nav aria-label="Menu"><a href="#does">What it does</a><a href="#job">War Room</a><a href="#code">XENIO Code</a><a href="#all">Everything</a><a href="#where">Mac, Windows, Linux</a><a href="#install">Install</a></nav>
+  <a class="sheet__git" href="https://github.com/tanishqnarula12/Xenio"><svg aria-hidden="true"><use href="#i-github"/></svg>tanishqnarula12/Xenio</a>
+</div>
+
+<main id="main">
+  <section class="show" id="top">
+    <div class="show__in">
+      <div class="grounds" id="grounds" aria-hidden="true"></div>
+      <canvas class="matter" id="matter" aria-hidden="true"></canvas>
+
+      <div class="hero" id="hero">
+        <h1 class="sr">Say it. It’s done.</h1>
+        <div class="hero__tone" aria-hidden="true"><p class="hero__line"><span><b>Say it.</b></span><span><b>It’s done.</b></span></p></div>
+        <div class="hero__tone" aria-hidden="true"><p class="hero__line"><span><b>Say it.</b></span><span><b>It’s done.</b></span></p></div>
+        <div class="hero__row">
+          <p class="hero__what">XENIO is an open source AI that uses your computer for you. It hears you, talks back, and asks before anything risky.</p>
+          <div class="install" data-install></div>
+        </div>
+        <div class="desk" aria-hidden="true">
+          <div class="win win--day" data-win="day"><div class="win__box"><p class="win__bar"><u></u><u></u><u></u><span>Today</span></p><div class="day" data-press><p class="day__date"><span id="weekday">Sunday</span><b id="date">27</b></p><ul><li><b>10:00</b>Stand-up</li><li><b>18:00</b>Gym</li><li><b>23:59</b>Essay due</li></ul></div></div></div>
+          <div class="win win--music" data-win="music"><div class="win__box"><p class="win__bar"><u></u><u></u><u></u><span>Music</span></p><div class="tune"><div class="tune__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><b>Evening mix</b><span class="tune__play" data-press><i></i><i></i></span></p></div></div></div>
+          <div class="win win--xenio" data-win="xenio"><div class="win__box"><p class="win__bar"><u></u><u></u><u></u><span>XENIO</span></p><div class="me"><div class="me__figure" id="slot-top" data-press></div></div></div></div>
+          <div class="win win--code" data-win="code"><div class="win__box"><p class="win__bar"><u></u><u></u><u></u><span>pager.py</span></p><div class="bug" data-press><p>def page(n, size):</p><p class="bug__line"><span class="bug__old">  start = n * size</span><span class="bug__new">  start = (n - 1) * size</span></p><p>  end = start + size</p><p>  return LIST[start:end]</p><p class="bug__dim">def test_page_two():</p><p class="bug__dim">  got = page(2, 5)</p><p class="bug__dim">  assert got == LIST[5:10]</p><p class="bug__end"><span class="bug__no">1 test failed</span><span class="bug__ok">All tests passed</span></p></div></div></div>
+          <div class="win win--mail" data-win="mail"><div class="win__box"><p class="win__bar"><u></u><u></u><u></u><span>Letters</span></p><div class="post" data-press><p class="post__count"><b><span id="letters">0</span></b> of 10</p><ul><li>Kestrel Drones</li><li>Fjord Analytics</li><li>Indigo Weather</li><li>Bolt Labs</li></ul></div></div></div>
+        </div>
+        <form class="tell" id="tell">
+          <button class="tell__mic" type="button" id="talk" aria-label="Talk to it" title="Talk to it"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+          <label class="tell__field"><span class="sr">Tell this page what to do</span><input id="order" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="go"><span class="tell__ghost" id="ghost" aria-hidden="true">Tell this page what to do</span></label>
+          <p class="said" id="said" aria-live="polite"></p>
+          <div class="tell__tricks"><button type="button" data-trick="mess">Make a mess</button><button type="button" data-trick="music">Play music</button><button type="button" data-trick="lights">Lights off</button></div>
+        </form>
+        <div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 28 32"><path d="M3 2.5 25 17.2l-10 1.6-5.2 9.4L3 2.5Z"/></svg><span>XENIO</span></div>
+      </div>
+
+      <div class="it" id="it">
+        <div class="it__slot" id="slot-it" aria-hidden="true"></div>
+        <div class="it__beats">
+      <article class="beat" data-verb="windows">
+        <h2 class="sr">It clicks.</h2>
+        <p class="beat__what">Opens your apps, clicks, types and arranges windows. On a Mac it works live, with a cursor of its own.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Put Safari on the left and my notes on the right.</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="windows">Done. Safari is on the left, and your notes are on the right.</span></p>
+      </article>
+      <article class="beat" data-verb="day">
+        <h2 class="sr">It plans.</h2>
+        <p class="beat__what">Your calendar, tasks and mail, in one spoken answer. In the evening it plans tomorrow with you.</p>
+        <p class="beat__you"><span class="sr">You say: </span>What does my day look like?</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="day">Three things today. Stand-up at ten, the gym at six, and your essay is due tonight.</span></p>
+      </article>
+      <article class="beat" data-verb="music">
+        <h2 class="sr">It vibes.</h2>
+        <p class="beat__what">Plays the song, the mood or the next one. On a Mac it hears the music and moves with the beat.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Play some music.</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="music">Here’s your evening mix.</span></p>
+      </article>
+      <article class="beat" data-verb="writes">
+        <h2 class="sr">It writes.</h2>
+        <p class="beat__what">Sorts your inbox and drafts the answers. Give it a list of companies, and each one gets its own letter.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Write to the companies on my list.</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="writes">Ten letters, for ten companies. They go out one at a time.</span></p>
+      </article>
+      <article class="beat" data-verb="calls" data-ground="blue">
+        <h2 class="sr">It calls.</h2>
+        <p class="beat__what">Rings your phone before things matter, also while your computer is off. You settle them by talking.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Call me when a company answers.</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="calls">It’s me. Someone wants to meet you on Monday.</span></p>
+      </article>
+      <article class="beat" data-verb="listens" data-ground="black">
+        <h2 class="sr">It listens.</h2>
+        <p class="beat__what">Follows your Google Meet on a Mac, writes down what is said, and gives you the decisions and the tasks.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Take notes in this meeting.</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="listens">I wrote it all down. Two things are yours.</span></p>
+      </article>
+      <article class="beat" data-verb="teaches" data-ground="paper">
+        <h2 class="sr">It teaches.</h2>
+        <p class="beat__what">Coding interviews, one pattern at a time. It judges your code against hidden tests and plays the interviewer.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Teach me two pointers.</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="teaches">Two pointers. One from each end.</span></p>
+      </article>
+      <article class="beat" data-verb="codes" data-ground="black">
+        <h2 class="sr">It codes.</h2>
+        <p class="beat__what">XENIO Code finds the bug, shows you the exact change and runs your tests. In your terminal, and in VS Code.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Page 2 shows the wrong items. Fix it.</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="codes">Page two was wrong. It’s fixed, and the test passes.</span></p>
+      </article>
+      <article class="beat" data-verb="team">
+        <h2 class="sr">It builds.</h2>
+        <p class="beat__what">In the War Room you are the CEO. A team of agents plans, writes, tests and reviews the whole app.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Build me a habit tracker.</p>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="team">Give me one sentence. My team builds the rest.</span></p>
+      </article>
+      <article class="beat" data-verb="ask" data-ground="amber">
+        <h2 class="sr">It asks.</h2>
+        <p class="beat__what">Deleting, sending and paying wait for your yes. Silence is never a yes. This one is yours to answer.</p>
+        <p class="beat__you"><span class="sr">You say: </span>Delete my old drafts folder.</p>
+        <div class="allow" id="allow">
+          <p class="allow__what"><b>Delete 214 files?</b><span>Documents / old drafts. This can’t be undone.</span></p>
+          <div class="allow__do"><button class="btn btn--quiet" type="button" data-answer="no">Keep them</button><button class="btn btn--dark" type="button" data-answer="yes">Yes, delete</button></div>
+          <p class="allow__after"><span></span><button class="link" type="button" data-answer="again">Ask me again</button></p>
+        </div>
+        <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="ask">That deletes 214 files for good. Shall I?</span></p>
+      </article>
+        </div>
+        <div class="it__tone" aria-hidden="true"><p class="it__big"><span class="it__it">It</span><span class="it__drum"><span class="drum"><b>clicks.</b><b>plans.</b><b>vibes.</b><b>writes.</b><b>calls.</b><b>listens.</b><b>teaches.</b><b>codes.</b><b>builds.</b><b>asks.</b></span></span></p></div>
+        <div class="it__tone" aria-hidden="true"><p class="it__big"><span class="it__it">It</span><span class="it__drum"><span class="drum"><b>clicks.</b><b>plans.</b><b>vibes.</b><b>writes.</b><b>calls.</b><b>listens.</b><b>teaches.</b><b>codes.</b><b>builds.</b><b>asks.</b></span></span></p></div>
+        <nav class="it__dots" id="dots" aria-label="What it does"></nav>
+      </div>
+      <span class="anchor" id="does"></span>
+    </div>
+  </section>
+
+  <section class="job" id="job">
+    <div class="job__in">
+      <h2 class="job__order"><span>Build</span> <span>a</span> <span>habit</span> <span>tracker</span> <span>with</span> <span>a</span> <span>FastAPI</span> <span>backend,</span> <span>a</span> <span>SQLite</span> <span>database</span> <span>and</span> <span>a</span> <span>weekly</span> <span>streak</span> <span>chart.</span></h2>
+      <div class="job__run">
+        <ol class="line" id="line">
+          <li><b>The builder writes it</b><span>In its own copy of the project</span></li>
+          <li><b>XENIO runs the tests</b><span>16 passed, in a sandbox</span></li>
+          <li><b>Two reviewers read it</b><span>Security and code, both clean</span></li>
+          <li><b>The goal is checked</b><span>Met, by an independent agent</span></li>
+        </ol>
+        <figure class="frame" id="result"><div class="frame__top"><u></u><u></u><u></u></div><img src="./img/habit-tracker.webp" width="1400" height="940" alt="The habit tracker the team built: three habits with weekly ticks and streaks of 4, 2 and 1 days"></figure>
+        <p class="job__sum"><b><span id="minutes">3:00</span></b><span>minutes, start to finish. One real job in the War Room, <span id="tokens">62,700</span> tokens.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="code" id="code">
+    <div class="code__in">
+      <div class="code__words">
+        <h2>One bug. One line. Tests pass.</h2>
+        <p class="lead">A real session of XENIO Code. It reads your project, edits it as exact diffs and tells you what it checked.</p>
+        <dl class="facts"><div><dt>15 of 16</dt><dd>fixed coding tasks solved, with hidden checks</dd></div><div><dt>20 s</dt><dd>median time for one task</dd></div></dl>
+        <a class="link link--go" href="https://github.com/tanishqnarula12/Xenio#xenio-code">See XENIO Code on GitHub</a>
+      </div>
+      <div class="term" id="term" role="img" aria-label="A real XENIO Code session: it reads the project, finds that page 2 starts at the wrong place, changes one line and the test passes"></div>
+    </div>
+  </section>
+
+  <section class="film" id="film">
+    <div class="film__in">
+      <h2>The real screens</h2>
+      <div class="film__strip" id="strip" tabindex="0" role="group" aria-label="Screens of XENIO, filled with sample data">
+        <figure><img src="./img/mobile.webp" width="2346" height="975" loading="lazy" decoding="async" alt="Five screens of XENIO on a phone: at rest, listening, speaking, moving with music, and today’s plan"><figcaption>On your phone</figcaption></figure>
+        <figure><img src="./img/day.webp" width="2460" height="1350" loading="lazy" decoding="async" alt="My day: the plan for today with its times, and what is still open"><figcaption>My day</figcaption></figure>
+        <figure><img src="./img/mail.webp" width="1600" height="1125" loading="lazy" decoding="async" alt="The mail page: what needs you on top, and a reply that waits for your yes"><figcaption>The Mailroom</figcaption></figure>
+        <figure><img src="./img/outreach.webp" width="1600" height="1125" loading="lazy" decoding="async" alt="A campaign: companies written to, answers and interviews"><figcaption>Outreach</figcaption></figure>
+        <figure><img src="./img/dsa.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The coach’s page: the path of patterns, progress by difficulty and a heat map of solved problems"><figcaption>DSA coach</figcaption></figure>
+        <figure><img src="./img/pace.webp" width="1400" height="1144" loading="lazy" decoding="async" alt="The pace page: how steady you are, week by week, and the patterns behind it"><figcaption>Pace</figcaption></figure>
+        <figure><img src="./img/chat.webp" width="1600" height="999" loading="lazy" decoding="async" alt="The chat with the effort slider at Ultra and the list of models"><figcaption>Chat, with effort</figcaption></figure>
+        <figure><img src="./img/voices.webp" width="948" height="860" loading="lazy" decoding="async" alt="Settings: the list of voices, each with a button to hear it"><figcaption>28 voices</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="all" id="all">
+    <div class="wrap">
+      <h2>Everything it does</h2>
+      <ul class="all__list" id="list">
+        <li><b>“Hey XENIO”</b><span>Say its name and go straight on. Interrupt it whenever you like.</span></li>
+        <li><b>28 voices</b><span>English is spoken on your own computer. Hear each voice, then choose.</span></li>
+        <li><b>Your languages</b><span>English, Hindi, both mixed, or German. It answers in the same one.</span></li>
+        <li><b>Apps and windows</b><span>Opens, clicks, types, drags and arranges, as you would.</span></li>
+        <li><b>Reflex</b><span>Real time: each step runs while the next is still being written. <i>Mac</i></span></li>
+        <li><b>Phantom Mode</b><span>Takes over a chat or a task while you watch. Stop is always on screen. <i>Mac</i></span></li>
+        <li><b>Your screen</b><span>“What does this error mean?” It looks when you ask, and only then.</span></li>
+        <li><b>Forms</b><span>Fills them in from your saved details and leaves Submit to you. <i>Mac</i></span></li>
+        <li><b>Music</b><span>Songs, moods, volume and the next one, without waiting for a model.</span></li>
+        <li><b>Morning brief</b><span>Your day and what needs you, every morning.</span></li>
+        <li><b>Tomorrow, tonight</b><span>One question in the evening, and tomorrow has a plan.</span></li>
+        <li><b>Checks on a schedule</b><span>“Tell me if an important email arrives.” It speaks up only then.</span></li>
+        <li><b>Mailroom</b><span>Every new mail becomes one plain sentence, with an answer ready.</span></li>
+        <li><b>Outreach</b><span>A letter for each company, two follow-ups, and it reads the replies.</span></li>
+        <li><b>Interviews</b><span>Finds them in your mail, prepares you, then calls and plays the interviewer.</span></li>
+        <li><b>Meetings</b><span>Live notes from Google Meet, then decisions and tasks. <i>Mac</i></span></li>
+        <li><b>Phone</b><span>An Android app that rings, reads out, listens and shows your Mac.</span></li>
+        <li><b>Always on</b><span>A small server of your own keeps going while your computer is off.</span></li>
+        <li><b>XENIO Code</b><span>Your coding agent in the terminal, VS Code, Cursor and more.</span></li>
+        <li><b>War Room</b><span>A company of agents that builds, tests and reviews whole apps.</span></li>
+        <li><b>DSA coach</b><span>Lessons, a real judge, mock interviews, contests and streaks.</span></li>
+        <li><b>Teacher</b><span>Explains anything step by step, with diagrams and follow-ups.</span></li>
+        <li><b>Documents</b><span>Research, Word, Excel and PowerPoint, checked when they are made.</span></li>
+        <li><b>Pictures</b><span>Describe one, and it appears in the chat while you go on talking.</span></li>
+        <li><b>Effort</b><span>Slide how hard it thinks, from quick answers to Ultra.</span></li>
+        <li><b>Memory</b><span>Learns your habits. You can read, change and delete all of it.</span></li>
+        <li><b>Vault</b><span>Agents can use a password. They never get to read it.</span></li>
+        <li><b>Backups</b><span>Encrypted before they leave your computer.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="where" id="where">
+    <div class="wrap">
+      <h2>What works on Mac, Windows and Linux</h2>
+      <p class="lead">XENIO was born on a Mac. Windows and Linux are new, and this is what you get today.</p>
+      <div class="table"><table>
+        <thead><tr><th scope="col"><span class="sr">Part</span></th><th scope="col">Mac</th><th scope="col">Windows</th><th scope="col">Linux</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Voice, chat and “Hey XENIO”</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Uses your apps, mouse and windows</th><td>Yes</td><td>Yes</td><td>Yes, on X11</td></tr>
+          <tr><th scope="row">Your day, mail and reminders</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">XENIO Code</th><td>Yes</td><td>Asks before each command</td><td>Yes</td></tr>
+          <tr><th scope="row">War Room</th><td>Yes</td><td>Plans and writes, runs no code</td><td>Yes</td></tr>
+          <tr><th scope="row">Floating orb and live cursor</th><td>Yes</td><td class="no">Not yet</td><td class="no">Not yet</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine">Mac with Apple silicon and macOS 26 or later, Windows 10 or 11, or Linux. <a href="https://github.com/tanishqnarula12/Xenio/blob/main/docs/WINDOWS_AND_LINUX.md">Read what works where, and why</a></p>
+    </div>
+  </section>
+
+
+  <section class="last" id="install">
+    <div class="last__figure" id="slot-last" aria-hidden="true"></div>
+    <div class="last__in">
+      <h2>Now tell it what to do.</h2>
+      <div class="install" data-install></div>
+      <ol class="three"><li><b>Paste it</b> in your terminal. No password, no credit card.</li><li><b>Pick a free key</b> when it asks. That is the only question.</li><li><b>Say “Hey XENIO”</b> and tell it what to do.</li></ol>
+      <a class="git" href="https://github.com/tanishqnarula12/Xenio"><svg aria-hidden="true"><use href="#i-github"/></svg><span>github.com/tanishqnarula12/<b>Xenio</b></span><em>Read the code, give it a star</em></a>
+    </div>
+  </section>
+</main>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-name">
+  <div class="viewer__see" tabindex="-1"><img alt=""></div>
+  <div class="viewer__bar"><p id="viewer-name"></p><button type="button" data-step="-1" aria-label="The picture before"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-step="1" aria-label="The next picture"><svg aria-hidden="true"><use href="#i-right"/></svg></button><button type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+</dialog>
+
+<!-- foot -->
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
