@@ -33,18 +33,15 @@
   <a class="nav__brand" href="#top" aria-label="XENIO, to the top"><svg aria-hidden="true"><use href="#i-x"/></svg><span>XENIO</span></a>
   <nav class="nav__links" id="links" aria-label="Page">
     <i class="nav__mark" aria-hidden="true"></i>
-    <a href="#does">What it does</a><a href="#job">War Room</a><a href="#code">XENIO Code</a><a href="#all">Everything</a><a href="#where">Mac, Windows, Linux</a>
+    <!-- links -->
   </nav>
   <div class="nav__end">
     <a class="nav__git" href="https://github.com/tanishqnarula12/Xenio" aria-label="XENIO on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
     <a class="btn btn--small" href="#install">Install</a>
-    <button class="nav__more" id="more" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><i></i><i></i></button>
+    <button class="nav__more" type="button" popovertarget="pages" aria-label="All pages"><i></i><i></i></button>
   </div>
 </header>
-<div class="sheet" id="sheet" inert>
-  <nav aria-label="Menu"><a href="#does">What it does</a><a href="#job">War Room</a><a href="#code">XENIO Code</a><a href="#all">Everything</a><a href="#where">Mac, Windows, Linux</a><a href="#install">Install</a></nav>
-  <a class="sheet__git" href="https://github.com/tanishqnarula12/Xenio"><svg aria-hidden="true"><use href="#i-github"/></svg>tanishqnarula12/Xenio</a>
-</div>
+<!-- menu panel -->
 
 <main id="main">
   <section class="show" id="top">
@@ -73,6 +70,15 @@
           <p class="said" id="said" aria-live="polite"></p>
           <div class="tell__tricks"><button type="button" data-trick="mess">Make a mess</button><button type="button" data-trick="music">Play music</button><button type="button" data-trick="lights">Lights off</button></div>
         </form>
+        <nav class="wonder" id="wonder" aria-label="People ask">
+          <span class="wonder__say">People ask</span>
+          <a class="wonder__wide" href="./what-is-xenio">What is XENIO?</a>
+          <a href="./open-source-jarvis"><span>Is it like Jarvis?</span><span>Like Jarvis?</span></a>
+          <a href="./skydive-alternative"><span>Is it a Skydive alternative?</span><span>vs Skydive?</span></a>
+          <a class="wonder__wide" href="./ai-that-controls-your-computer">Is it safe?</a>
+          <a class="wonder__wide" href="./voice-assistant-for-windows">Does it run on Windows?</a>
+          <a href="./questions">All questions</a>
+        </nav>
         <div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 28 32"><path d="M3 2.5 25 17.2l-10 1.6-5.2 9.4L3 2.5Z"/></svg><span>XENIO</span></div>
       </div>
 
@@ -81,7 +87,7 @@
         <div class="it__beats">
       <article class="beat" data-verb="windows">
         <h2 class="sr">It clicks.</h2>
-        <p class="beat__what">Opens your apps, clicks, types and arranges windows. On a Mac it works live, with a cursor of its own.</p>
+        <p class="beat__what">Opens your apps, clicks, types and arranges windows. On a Mac it works live, with a cursor of its own. <a href="./ai-that-controls-your-computer">How it clicks</a></p>
         <p class="beat__you"><span class="sr">You say: </span>Put Safari on the left and my notes on the right.</p>
         <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="windows">Done. Safari is on the left, and your notes are on the right.</span></p>
       </article>
@@ -99,7 +105,7 @@
       </article>
       <article class="beat" data-verb="writes">
         <h2 class="sr">It writes.</h2>
-        <p class="beat__what">Sorts your inbox and drafts the answers. Give it a list of companies, and each one gets its own letter.</p>
+        <p class="beat__what">Sorts your inbox and drafts the answers. Give it a list of companies, and each one gets its own letter. <a href="./ai-email-assistant">The email assistant</a></p>
         <p class="beat__you"><span class="sr">You say: </span>Write to the companies on my list.</p>
         <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="writes">Ten letters, for ten companies. They go out one at a time.</span></p>
       </article>
@@ -117,19 +123,19 @@
       </article>
       <article class="beat" data-verb="teaches" data-ground="paper">
         <h2 class="sr">It teaches.</h2>
-        <p class="beat__what">Coding interviews, one pattern at a time. It judges your code against hidden tests and plays the interviewer.</p>
+        <p class="beat__what">Coding interviews, one pattern at a time. It judges your code against hidden tests and plays the interviewer. <a href="./dsa-coach">The DSA coach</a></p>
         <p class="beat__you"><span class="sr">You say: </span>Teach me two pointers.</p>
         <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="teaches">Two pointers. One from each end.</span></p>
       </article>
       <article class="beat" data-verb="codes" data-ground="black">
         <h2 class="sr">It codes.</h2>
-        <p class="beat__what">XENIO Code finds the bug, shows you the exact change and runs your tests. In your terminal, and in VS Code.</p>
+        <p class="beat__what">XENIO Code finds the bug, shows you the exact change and runs your tests. In your terminal, and in VS Code. <a href="./ai-coding-agent">About XENIO Code</a></p>
         <p class="beat__you"><span class="sr">You say: </span>Page 2 shows the wrong items. Fix it.</p>
         <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="codes">Page two was wrong. It’s fixed, and the test passes.</span></p>
       </article>
       <article class="beat" data-verb="team">
         <h2 class="sr">It builds.</h2>
-        <p class="beat__what">In the War Room you are the CEO. A team of agents plans, writes, tests and reviews the whole app.</p>
+        <p class="beat__what">In the War Room you are the CEO. A team of agents plans, writes, tests and reviews the whole app. <a href="./ai-agent-team">Inside the War Room</a></p>
         <p class="beat__you"><span class="sr">You say: </span>Build me a habit tracker.</p>
         <p class="beat__me"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-line="team">Give me one sentence. My team builds the rest.</span></p>
       </article>
@@ -204,8 +210,8 @@
         <li><b>“Hey XENIO”</b><span>Say its name and go straight on. Interrupt it whenever you like.</span></li>
         <li><b>28 voices</b><span>English is spoken on your own computer. Hear each voice, then choose.</span></li>
         <li><b>Your languages</b><span>English, Hindi, both mixed, or German. It answers in the same one.</span></li>
-        <li><b>Apps and windows</b><span>Opens, clicks, types, drags and arranges, as you would.</span></li>
-        <li><b>Reflex</b><span>Real time: each step runs while the next is still being written. <i>Mac</i></span></li>
+        <li><b><a href="./ai-that-controls-your-computer">Apps and windows</a></b><span>Opens, clicks, types, drags and arranges, as you would.</span></li>
+        <li><b><a href="./skydive-alternative">Reflex</a></b><span>Real time: each step runs while the next is still being written. <i>Mac</i></span></li>
         <li><b>Phantom Mode</b><span>Takes over a chat or a task while you watch. Stop is always on screen. <i>Mac</i></span></li>
         <li><b>Your screen</b><span>“What does this error mean?” It looks when you ask, and only then.</span></li>
         <li><b>Forms</b><span>Fills them in from your saved details and leaves Submit to you. <i>Mac</i></span></li>
@@ -213,15 +219,15 @@
         <li><b>Morning brief</b><span>Your day and what needs you, every morning.</span></li>
         <li><b>Tomorrow, tonight</b><span>One question in the evening, and tomorrow has a plan.</span></li>
         <li><b>Checks on a schedule</b><span>“Tell me if an important email arrives.” It speaks up only then.</span></li>
-        <li><b>Mailroom</b><span>Every new mail becomes one plain sentence, with an answer ready.</span></li>
+        <li><b><a href="./ai-email-assistant">Mailroom</a></b><span>Every new mail becomes one plain sentence, with an answer ready.</span></li>
         <li><b>Outreach</b><span>A letter for each company, two follow-ups, and it reads the replies.</span></li>
         <li><b>Interviews</b><span>Finds them in your mail, prepares you, then calls and plays the interviewer.</span></li>
         <li><b>Meetings</b><span>Live notes from Google Meet, then decisions and tasks. <i>Mac</i></span></li>
         <li><b>Phone</b><span>An Android app that rings, reads out, listens and shows your Mac.</span></li>
         <li><b>Always on</b><span>A small server of your own keeps going while your computer is off.</span></li>
-        <li><b>XENIO Code</b><span>Your coding agent in the terminal, VS Code, Cursor and more.</span></li>
-        <li><b>War Room</b><span>A company of agents that builds, tests and reviews whole apps.</span></li>
-        <li><b>DSA coach</b><span>Lessons, a real judge, mock interviews, contests and streaks.</span></li>
+        <li><b><a href="./ai-coding-agent">XENIO Code</a></b><span>Your coding agent in the terminal, VS Code, Cursor and more.</span></li>
+        <li><b><a href="./ai-agent-team">War Room</a></b><span>A company of agents that builds, tests and reviews whole apps.</span></li>
+        <li><b><a href="./dsa-coach">DSA coach</a></b><span>Lessons, a real judge, mock interviews, contests and streaks.</span></li>
         <li><b>Teacher</b><span>Explains anything step by step, with diagrams and follow-ups.</span></li>
         <li><b>Documents</b><span>Research, Word, Excel and PowerPoint, checked when they are made.</span></li>
         <li><b>Pictures</b><span>Describe one, and it appears in the chat while you go on talking.</span></li>

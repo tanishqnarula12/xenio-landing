@@ -181,8 +181,8 @@ export class Matter {
     }
     const { width: w, height: h, pointer: p } = this, dpr = this.canvas.width / w, ease = 1 - Math.exp(-dt * 5);
     p.on += (p.to - p.on) * ease;
-    this.turn.x += ((p.to ? (p.x / w - 0.5) * 0.5 : 0) - this.turn.x) * ease * 0.6;
-    this.turn.y += ((p.to ? (p.y / h - 0.5) * 0.3 : 0) - this.turn.y) * ease * 0.6;
+    this.turn.x += ((p.to ? (p.x / innerWidth - 0.5) * 0.5 : 0) - this.turn.x) * ease * 0.6;
+    this.turn.y += ((p.to ? (p.y / innerHeight - 0.5) * 0.3 : 0) - this.turn.y) * ease * 0.6;
     const k = Math.min(1, Math.max(0, s.t)), mix = (a: RGB, b: RGB) => a.map((v, i) => (v + (b[i]! - v) * k) / 255) as [number, number, number];
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);

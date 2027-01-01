@@ -8,6 +8,7 @@ import Lenis from "lenis";
 import type { RGB } from "../src/agent/look";
 import { Desk } from "./desk";
 import { Tune } from "./tune";
+import "./menu";
 import { Matter, type Look, type Scene } from "./matter";
 import { Stage } from "./stage";
 import { Ear } from "./ear";
@@ -106,7 +107,7 @@ const measure = () => { const r = slot.getBoundingClientRect(), o = inner.getBou
 const unitOf = (i: number) => Math.min(place.h / (LOOKS[i]!.tall ?? 2.42), place.w / (LOOKS[i]!.wide ?? 3));
 
 /* The first screen is a desktop that does what it is told (desk.ts). Here: its ground, its ink and how it hands over. */
-const halves = rolls($$(".hero__line")), heroTones = $$(".hero__tone"), what = $(".hero__what"), bar = $("#nav");
+const halves = rolls($$(".hero__line")), heroTones = $$(".hero__tone"), what = $(".hero__what"), wonder = $("#wonder"), bar = $("#nav");
 const [base, flood, night] = ["base", "flood", "night"].map(() => { const el = document.createElement("i"); $("#grounds").append(el); return el; }) as [HTMLElement, HTMLElement, HTMLElement];
 base.style.background = COLOURS.blue!;
 base.style.clipPath = "none";
@@ -116,7 +117,7 @@ let born = still ? 1 : 0;
 function inks(): void { // small words wait until the colour is past them, then come back in the other ink
   const turns = paint1.p < 1 && paint1.day !== paint1.was, dip = turns ? Math.max(1 - part(paint1.p, 0.1, 0.35), part(paint1.p, 0.7, 1)) : 1;
   const bright = paint1.p > 0.5 ? paint1.day : paint1.was, gone = part(q, FIRST + 0.01, -1.04);
-  what.style.setProperty("--dip", dip.toFixed(3));
+  for (const el of [what, wonder]) el.style.setProperty("--dip", dip.toFixed(3));
   bar.style.setProperty("--dip", (bright ? Math.min(dip, Math.max(1 - part(gone, 0.36, 0.54), part(gone, 0.82, 0.98))) : dip).toFixed(3));
   inner.classList.toggle("is-day", bright);
   root.classList.toggle("is-bright", bright && gone < 0.68);
@@ -208,7 +209,7 @@ function sceneAt(): Scene | null {
   return { ...base, ink, from: look(i, true), to: look(i + 1, false), t, wild: 1, unit: mix(unitOf(i), unitOf(i + 1), soft(t)) };
 }
 
-const texts = [$(".hero__row"), $("#tell")], itWords = $$(".it__it"), dots = $("#dots");
+const texts = [$(".hero__row"), $("#tell"), $("#wonder")], itWords = $$(".it__it"), dots = $("#dots");
 const dot = beats.map((b, i) => {
   const d = document.createElement("button");
   d.type = "button";
@@ -318,17 +319,17 @@ if (lenis) {
 }
 
 /* ---- the bar on top: wide on the first screen, a small pill further down, with a light on where you are ------------------- */
-const nav = $("#nav"), links = $("#links"), mark = $(".nav__mark"), more = $("#more"), sheet = $("#sheet"), to = $$<HTMLAnchorElement>("a", links);
+const nav = $("#nav"), links = $("#links"), mark = $(".nav__mark"), pages = $("#pages"), to = $$("a, button", links);
 let here: HTMLElement | null = null, over: HTMLElement | null = null;
 function lightUp(): void {
   const a = over ?? here;
   if (a) mark.style.clipPath = `inset(0 ${links.clientWidth - a.offsetLeft - a.offsetWidth}px 0 ${a.offsetLeft}px round 99px)`;
   mark.style.opacity = a ? "1" : "0";
 }
-const parts = to.map((a) => ({ a, el: a.hash === "#does" ? show : $(a.hash === "#all" ? "#film" : a.hash) }));
+const parts = [{ a: $("[href='#does']", links), el: show }]; // the other links are pages of their own
 function whereAmI(): void {
   nav.classList.toggle("is-small", scrollY > innerHeight * 0.3);
-  nav.classList.toggle("is-away", sheet.inert && $("#main").getBoundingClientRect().bottom < innerHeight * 0.55); // the footer has every link itself
+  nav.classList.toggle("is-away", !pages.matches(":popover-open") && $("#main").getBoundingClientRect().bottom < innerHeight * 0.55); // the footer has every link itself
   let now: HTMLElement | null = null;
   for (const p of parts) if (p.el.getBoundingClientRect().top < innerHeight * 0.5) now = p.a;
   if (scrollY < innerHeight * 0.8 || $("#install").getBoundingClientRect().top < innerHeight * 0.5) now = null;
@@ -339,19 +340,10 @@ function whereAmI(): void {
   lightUp();
 }
 addEventListener("scroll", whereAmI, { passive: true });
-addEventListener("resize", () => { lightUp(); if (innerWidth > 1080) menu(false); });
+addEventListener("resize", lightUp);
 for (const a of to) { a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { over = a; lightUp(); } }); }
 links.addEventListener("pointerleave", () => { over = null; lightUp(); });
-function menu(open: boolean): void {
-  if (sheet.inert === !open) return;
-  sheet.inert = !open;
-  root.classList.toggle("is-menu", open);
-  more.setAttribute("aria-expanded", String(open));
-  if (open) lenis?.stop(); else lenis?.start();
-}
-more.addEventListener("click", () => menu(sheet.inert));
-sheet.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) menu(false); }, true);
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.inert) { menu(false); more.focus(); } });
+pages.addEventListener("toggle", (e) => { if ((e as ToggleEvent).newState === "open") lenis?.stop(); else lenis?.start(); whereAmI(); });
 whereAmI();
 
 /* ---- what it answers, word by word -------------------------------------------------------------------------------------- */
@@ -608,5 +600,5 @@ if (matter && !still) {
 }
 
 /* ---- it begins ------------------------------------------------------------------------------------------------------------ */
-if (!still) gsap.from([".hero__row > *", "#tell > *"], { opacity: 0, y: 16, duration: 0.8, stagger: 0.06, ease: "power3.out", delay: 0.5, clearProps: "all" });
+if (!still) gsap.from([".hero__row > *", "#tell > *", "#wonder > *"], { opacity: 0, y: 16, duration: 0.8, stagger: 0.06, ease: "power3.out", delay: 0.5, clearProps: "all" });
 void document.fonts.ready.then(() => { ScrollTrigger.refresh(); const to = !still && location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to) lenis?.scrollTo(to.id === "does" ? yOf(0.3) : to.id === "top" ? 0 : to, { immediate: true, force: true, offset: 1 }); });

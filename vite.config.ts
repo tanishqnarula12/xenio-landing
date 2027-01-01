@@ -12,15 +12,20 @@ const part = (name: string) => read(`parts/${name}.html`);
 const PAGES = readdirSync(at("")).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5));
 
 /** A page is its words, under a note with its title and description. The frame round it is parts/page.html. */
-interface Page { slug: string; title: string; description: string; name: string; kind: string; order: number; shape: string; changed: string; body: string }
+interface Page { slug: string; title: string; description: string; name: string; kind: string; order: number; shape: string; changed: string; menu: string[]; body: string }
 function page(slug: string): Page {
   const text = read(`${slug}.html`), note = /^<!--\n([\s\S]*?)\n-->\n/.exec(text);
   if (!note) throw new Error(`site/${slug}.html has no note with its title on top`);
   const says = Object.fromEntries(note[1]!.split("\n").map((l) => { const i = l.indexOf(":"); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
   for (const need of ["title", "description", "name"]) if (!says[need]) throw new Error(`site/${slug}.html does not say its ${need}`);
-  return { slug, title: says.title!, description: says.description!, name: says.name!, kind: says.kind ?? "paper", order: Number(says.order ?? 99), shape: says.shape ?? "bust", changed: says.changed ?? "", body: text.slice(note[0].length) };
+  return { slug, title: says.title!, description: says.description!, name: says.name!, kind: says.kind ?? "paper", order: Number(says.order ?? 99), shape: says.shape ?? "bust", changed: says.changed ?? "", menu: (says.menu ?? "").split("|").map((w) => w.trim()), body: text.slice(note[0].length) };
 }
 const answers = () => PAGES.filter((p) => p !== "index").map(page).filter((p) => p.kind === "answer").sort((a, b) => a.order - b.order);
+/** the panel with every page, in the groups that their notes name: "menu: group | name | what you find there" */
+function menu(now: string): string {
+  const all = answers();
+  return [...new Set(all.map((a) => a.menu[0]!))].map((group) => `<div><h2>${group}</h2>${all.filter((a) => a.menu[0] === group).map((a) => `<a href="./${a.slug}" data-shape="${a.shape}"${a.slug === now ? ' aria-current="page"' : ""}><b>${a.menu[1]}</b><span>${a.menu[2]}</span></a>`).join("")}</div>`).join("");
+}
 const plain = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 const safe = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -61,7 +66,7 @@ function frame(slug: string, html: string): string {
   return part("page")
     .replace("<!-- body -->", () => (p.kind === "answer" ? part("answer").replace("%SHAPE%", p.shape).replace("<!-- body -->", () => p.body) : p.body))
     .replace("<!-- data -->", () => (lost ? `<meta name="robots" content="noindex">\n<base href="${SITE}">` : `<link rel="canonical" href="${SITE}${slug}">\n${data(about(p))}`))
-    .replace("<!-- script -->", () => (p.kind === "answer" ? `<script type="module" src="./answer.ts"></script>` : ""))
+    .replace("<!-- script -->", () => `<script type="module" src="./${p.kind === "answer" ? "answer" : "menu"}.ts"></script>`)
     .replace("<!-- next -->", () => (p.kind === "answer" ? part("next") : ""))
     .replaceAll("%KIND%", lost ? "paper lost" : p.kind).replaceAll("%TITLE%", safe(p.title)).replaceAll("%DESCRIPTION%", safe(p.description)).replaceAll("%URL%", SITE + slug).replaceAll("%PICTURE%", picture(slug));
 }
@@ -72,7 +77,8 @@ function site(): Plugin {
     transformIndexHtml: { order: "pre", handler: (html, { path }) => {
       const slug = path.replace(/^\//, "").replace(/\.html$/, "") || "index", links = (not: string) => answers().filter((a) => a.slug !== not).map((a) => `<a href="./${a.slug}">${a.name}</a>`).join("");
       return frame(slug, html)
-        .replace("<!-- icons -->", () => part("icons")).replace("<!-- foot -->", () => part("foot")).replace("<!-- bar -->", () => part("bar")).replaceAll("<!-- install -->", () => part("install"))
+        .replace("<!-- icons -->", () => part("icons")).replace("<!-- foot -->", () => part("foot")).replace("<!-- bar -->", () => part("bar")).replace("<!-- menu panel -->", () => part("menu")).replace("<!-- menu -->", () => menu(slug))
+        .replace("<!-- links -->", () => part("links").trim().replace(`href="./${slug}"`, `href="./${slug}" aria-current="page"`).replaceAll('"./#', slug === "index" ? '"#' : '"./#')).replaceAll("<!-- install -->", () => part("install"))
         .replaceAll("<!-- answers -->", () => links("")).replaceAll("<!-- others -->", () => links(slug))
         .replaceAll("%SITE%", SITE).replaceAll("%YEAR%", String(new Date().getFullYear()));
     } },
