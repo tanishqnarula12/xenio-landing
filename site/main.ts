@@ -11,6 +11,7 @@ import { Tune } from "./tune";
 import { Matter, type Look, type Scene } from "./matter";
 import { Stage } from "./stage";
 import { Ear } from "./ear";
+import { installBoxes } from "./install";
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = <T extends HTMLElement>(q: string, from: ParentNode = document) => from.querySelector<T>(q)!;
@@ -19,6 +20,7 @@ const clamp = (x: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
 const part = (x: number, from: number, to: number) => clamp((x - from) / (to - from));
 const soft = (t: number) => t * t * (3 - 2 * t);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const icon = (id: string) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;
 root.classList.add("js");
@@ -438,26 +440,14 @@ allow.addEventListener("click", (e) => {
 });
 
 /* ---- install: the line for this computer ------------------------------------------------------------------------------- */
-const RAW = "https://raw.githubusercontent.com/tanishqnarula12/Xenio/main";
-const COMMANDS = { unix: `curl -fsSL ${RAW}/install.sh | sh`, windows: `irm ${RAW}/install.ps1 | iex` };
-type Os = keyof typeof COMMANDS;
-let os: Os = /windows/i.test(navigator.userAgent) ? "windows" : "unix";
-const icon = (id: string) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
-for (const host of $$("[data-install]")) {
-  host.innerHTML = `<div class="install__os" role="group" aria-label="Your computer"><button type="button" data-os="unix">Mac or Linux</button><button type="button" data-os="windows">Windows</button></div>
-    <div class="install__line"><code tabindex="0"></code><button type="button" class="install__copy">${icon("copy")}<span>Copy</span></button></div><p class="install__where"></p>`;
-}
-function pick(next: Os): void {
-  os = next;
-  for (const b of $$("[data-os]")) b.setAttribute("aria-pressed", String(b.dataset.os === os));
-  for (const c of $$(".install code")) c.textContent = COMMANDS[os];
-  for (const p of $$(".install__where")) p.textContent = os === "windows" ? "Paste it into PowerShell. No administrator needed." : "Paste it into Terminal. No password needed.";
-}
-pick(os);
+installBoxes(() => {
+  hush();
+  const mine = ++run;
+  stage.show("done");
+  setTimeout(() => { if (mine === run) stage.show("idle"); }, 2200);
+});
 document.addEventListener("click", (e) => {
-  const from = e.target as Element, b = from.closest<HTMLElement>("[data-os], .install__copy"), a = from.closest<HTMLAnchorElement>('a[href*="#"]');
-  if (b) { if (b.dataset.os) pick(b.dataset.os as Os); else void copy(b); return; }
-  const page = (path: string) => path.replace(/index\.html$/, "");
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]'), page = (path: string) => path.replace(/index\.html$/, "");
   if (!a || still || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin || page(a.pathname) !== page(location.pathname)) return;
   const id = a.hash.slice(1), to = document.getElementById(id);
   if (!to) return;
@@ -465,21 +455,9 @@ document.addEventListener("click", (e) => {
   history.pushState(null, "", a.hash);
   goTo(id === "top" ? 0 : id === "does" ? yOf(0.3) : to);
 });
-async function copy(button: HTMLElement): Promise<void> {
-  const label = $("span", button), code = $("code", button.parentElement!);
-  try { await navigator.clipboard.writeText(COMMANDS[os]); } catch { // no clipboard here: select it, so one key copies it
-    getSelection()?.selectAllChildren(code);
-    label.textContent = "Press copy";
-    return;
-  }
-  button.classList.add("is-done");
-  button.innerHTML = `${icon("check")}<span>Copied</span>`;
-  hush();
-  const mine = ++run;
-  stage.show("done");
-  setTimeout(() => { if (mine === run) stage.show("idle"); }, 2200);
-  setTimeout(() => { button.classList.remove("is-done"); button.innerHTML = `${icon("copy")}<span>Copy</span>`; }, 2400);
-}
+
+/* ---- a question that opens moves what is below it ------------------------------------------------------------------------- */
+for (const d of $$("#questions details")) d.addEventListener("toggle", () => ScrollTrigger.refresh());
 
 /* ---- a real session of XENIO Code --------------------------------------------------------------------------------------- */
 const SESSION: [string, string][] = [

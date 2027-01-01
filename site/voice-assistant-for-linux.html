@@ -1,0 +1,53 @@
+<!--
+title: A voice assistant for Linux that uses your apps: XENIO
+description: XENIO is an open source AI voice assistant for Ubuntu, Debian, Fedora, Arch and more. Install it with one line. What works on Xorg and on Wayland.
+name: A voice assistant for Linux
+kind: answer
+order: 7
+shape: music
+changed: 2027-01-01
+-->
+<h1>A voice assistant for Linux</h1>
+<p class="short">XENIO brings a real voice assistant to the Linux desktop. Say “Hey XENIO”, and it opens apps, plays music, plans your day, answers out loud and, on Xorg, clicks and types for you. It is open source and free to start.</p>
+<div data-for="unix" hidden></div>
+<!-- install -->
+<section data-shape="music">
+<h2>It hears you on your own machine</h2>
+<p>With a free key, your English speech is turned into text on your computer, by a small model called Moonshine. The answers are spoken there as well, by Kokoro, in one of 28 voices. What you ask then goes to the AI model you picked.</p>
+</section>
+<section data-shape="windows">
+<h2>Xorg and Wayland</h2>
+<p>This decides how much XENIO can do for you.</p>
+<div class="table table--three"><table>
+<thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col">Xorg</th><th scope="col">Wayland</th></tr></thead>
+<tbody>
+<tr><th scope="row">Voice, chat, reminders, mail</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Opens apps and pages, plays music</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Clicks, types, arranges windows</th><td>Yes</td><td class="no">No</td></tr>
+</tbody></table></div>
+<p>Wayland lets no program press keys in another program’s window. That is a sensible rule, and XENIO doesn’t work around it. It tells you that it can’t click there. If you want its hands, choose the Xorg session on the sign-in screen, if your system still has one. On Ubuntu it is behind the gear, as “Ubuntu on Xorg”.</p>
+</section>
+<section data-shape="code">
+<h2>The small things it likes to have</h2>
+<p>XENIO runs on systems with glibc: Ubuntu, Debian, Fedora, Arch, openSUSE and others, on x86-64 and ARM. The installer names what is missing and gives you the one command for it. It never asks for your password itself.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Package on Ubuntu and Debian</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>libportaudio2</code></th><td>Your microphone and speakers</td></tr>
+<tr><th scope="row"><code>bubblewrap</code></th><td>A sandbox for code that a model wrote</td></tr>
+<tr><th scope="row"><code>libnotify-bin</code></th><td>Notifications</td></tr>
+<tr><th scope="row"><code>xclip</code> or <code>wl-clipboard</code></th><td>Pasting long text</td></tr>
+<tr><th scope="row"><code>playerctl</code></th><td>Knowing what is playing</td></tr>
+<tr><th scope="row"><code>python3-gi gir1.2-atspi-2.0</code></th><td>Reading buttons by their names</td></tr>
+</tbody></table></div>
+</section>
+<section data-shape="team">
+<h2>Only the coding agent, also on a server</h2>
+<p>On a machine without a desktop you can install <a href="./ai-coding-agent">XENIO Code</a> alone. Its commands run in bubblewrap, without network and without your home folder.</p>
+<pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/tanishqnarula12/Xenio/main/install.sh | sh -s -- --code-only</code></pre>
+</section>
+<section data-shape="bust">
+<h2>How sure is all this?</h2>
+<p>Linux support is new, since December 2026. Every change is installed for real on GitHub’s Ubuntu machines, where XENIO writes into an editor, saves the file and compares it letter by letter. What such a machine can’t show is a real microphone and a rare desktop. If something is off, run <code>xenio health</code>, and <a href="https://github.com/tanishqnarula12/Xenio/issues">tell us on GitHub</a>.</p>
+<p>The live cursor, the floating orb and meeting notes are only on the Mac so far. <a href="https://github.com/tanishqnarula12/Xenio/blob/main/docs/WINDOWS_AND_LINUX.md">The full guide for Linux</a></p>
+</section>

@@ -1,0 +1,54 @@
+<!--
+title: An AI voice assistant for Windows 10 and 11: XENIO
+description: XENIO is a free, open source AI voice assistant for your PC. One line in PowerShell, no administrator. It opens apps, clicks, types, plans your day and talks back.
+name: A voice assistant for Windows
+kind: answer
+order: 6
+shape: windows
+changed: 2027-01-01
+-->
+<h1>An AI voice assistant for Windows</h1>
+<p class="short">XENIO runs on Windows 10 and 11. You talk or type, and it opens your programs, clicks, types, arranges windows, reads your day to you and answers out loud. One line in PowerShell installs it, without an administrator.</p>
+<div data-for="windows" hidden></div>
+<!-- install -->
+<section data-shape="windows">
+<h2>What it does on a PC</h2>
+<ul>
+<li>Opens programs and websites, moves the mouse, types, and puts windows side by side.</li>
+<li>Finds buttons by their name, the way a screen reader does.</li>
+<li>Controls your music and sets the volume to an exact number.</li>
+<li>Looks at your screen when you ask what something means, with a model that can read pictures.</li>
+<li>Keeps your calendar, tasks, reminders, mail and a morning brief.</li>
+</ul>
+</section>
+<section data-shape="music">
+<h2>Your voice can stay on the PC</h2>
+<p>With a free key, your English speech becomes text on your own computer, and the answers are spoken there too. What you ask goes to the AI model you chose, because that is where the thinking happens.</p>
+</section>
+<section data-shape="day">
+<h2>From nothing to “Hey XENIO”</h2>
+<ol>
+<li>Open PowerShell. You find it in the Start menu.</li>
+<li>Paste the line above and press Enter. It brings its own Python and everything else.</li>
+<li>Pick a free key when it asks. That is the only question.</li>
+<li>XENIO says hello, and from then on it is in your Start menu.</li>
+</ol>
+<p>Your chats and memory are in <code>%LOCALAPPDATA%\xenio</code>, and keys are in Windows’ own Credential Manager. To remove it, use the installer’s uninstall option.</p>
+</section>
+<section data-shape="ask">
+<h2>What is missing on Windows</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Part</th><th scope="col">On Windows</th></tr></thead>
+<tbody>
+<tr><th scope="row">Live cursor (Reflex), floating orb</th><td class="no">Not yet</td></tr>
+<tr><th scope="row">Notes from a meeting’s sound</th><td class="no">Not yet</td></tr>
+<tr><th scope="row">War Room</th><td>Plans and writes, but runs no code</td></tr>
+<tr><th scope="row">DSA coach</th><td>Lessons and interviews, but no judge</td></tr>
+<tr><th scope="row">XENIO Code</th><td>Yes. Every command asks you first</td></tr>
+</tbody></table></div>
+<p>The reason for the last three is a rule: code that a model wrote runs inside a sandbox, or not at all. Windows has none that XENIO has tested and that works without an administrator.</p>
+</section>
+<section data-shape="bust">
+<h2>How new is it?</h2>
+<p>Windows came in December 2026. Every change is installed on GitHub’s Windows machines, where XENIO types into Notepad, saves, and compares the file letter by letter. Few people use it daily yet, so <a href="https://github.com/tanishqnarula12/Xenio/issues">a word on how it went</a> helps a lot. <a href="https://github.com/tanishqnarula12/Xenio/blob/main/docs/WINDOWS_AND_LINUX.md">The full guide for Windows</a></p>
+</section>

@@ -1,0 +1,55 @@
+<!--
+title: Questions about XENIO: price, privacy, safety and setup
+description: Straight answers about XENIO, the open source AI assistant: is it free, is it safe, what leaves your computer, which systems it runs on and what it can't do yet.
+name: Questions and answers
+kind: answer
+order: 12
+shape: bust
+changed: 2027-01-01
+-->
+<h1>Questions, answered straight</h1>
+<p class="short">Type a few words, and the right answer comes to the top.</p>
+<form class="ask" id="ask" role="search"><label class="sr" for="asked">Your question</label><input id="asked" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Is it free?" enterkeyhint="search"><p class="ask__none" id="none" role="status"></p></form>
+<section data-shape="bust">
+<h2>The basics</h2>
+<details data-shape="bust" open><summary>What is XENIO?</summary><p>XENIO is a free, open source AI assistant that lives on your computer. You talk or type, and it uses your apps, plans your day, answers out loud, and asks before anything risky. <a href="./what-is-xenio">More about it</a></p></details>
+<details data-shape="bust"><summary>Is XENIO free?</summary><p>Yes. XENIO costs nothing and has no account. It needs a key for an AI model. OpenRouter has free models without a credit card, for about 50 requests a day, and Nabh gives you 50 free credits. Stronger models cost money, and you pay that to the provider.</p></details>
+<details data-shape="code"><summary>Is XENIO really open source?</summary><p>Yes, all of it, under the MIT License. The code of the app, the phone app, the coding agent and this website is on <a href="https://github.com/tanishqnarula12">GitHub</a>.</p></details>
+<details data-shape="bust"><summary>Who makes XENIO?</summary><p>Tanishq Narula, a student, in the open. Ideas, bug reports and code from others are welcome.</p></details>
+<details data-shape="music"><summary>Is XENIO like Jarvis?</summary><p>It is the same idea: you talk, it does the thing on your computer and answers out loud. It doesn’t run your house, and not all of it works on every system. <a href="./open-source-jarvis">What is real today</a></p></details>
+<details data-shape="bust"><summary>Is XENIO the same as Xenioo?</summary><p>No. Xenioo is a platform for building chatbots. XENIO is an assistant for your computer. They only sound alike.</p></details>
+</section>
+<section data-shape="windows">
+<h2>Your computer</h2>
+<details data-shape="windows"><summary>Which computers does XENIO run on?</summary><p>A Mac with Apple silicon and macOS 26 or later, Windows 10 or 11, and Linux with glibc, such as Ubuntu, Debian, Fedora or Arch. The Mac can do the most.</p></details>
+<details data-shape="windows"><summary>Does XENIO work on an Intel Mac?</summary><p>No. It needs Apple silicon, so an M1 or newer.</p></details>
+<details data-shape="code"><summary>How do I install XENIO?</summary><p>Paste one line into your terminal, or into PowerShell on Windows. It brings everything it needs, asks which free key you want to use, and ends with XENIO saying hello. You need no password and no administrator. <a href="./#install">The line</a></p></details>
+<details data-shape="code"><summary>How do I update or remove XENIO?</summary><p>Type “xenio update” for the newest version. To remove it, use the installer’s uninstall option. Your chats and memory stay until you delete their folder. The <a href="https://github.com/tanishqnarula12/Xenio/blob/main/docs/INSTALLATION.md">installation guide</a> names every place.</p></details>
+<details data-shape="code"><summary>What do I do when something doesn’t work?</summary><p>Type “xenio health”. It checks every part and says in plain words what is wrong. If that doesn’t help, <a href="https://github.com/tanishqnarula12/Xenio/issues">open an issue on GitHub</a>.</p></details>
+<details data-shape="windows"><summary>Why can’t XENIO click on Wayland?</summary><p>Wayland lets no program press keys or move the mouse in another program’s window. Talking, opening apps, music, mail and reminders work there. For clicking, choose an Xorg session. <a href="./voice-assistant-for-linux">More about Linux</a></p></details>
+<details data-shape="phone"><summary>Is there an app for the phone?</summary><p>Yes, for Android. It calls you, reads notifications out, listens and shows your Mac. There is no iPhone app.</p></details>
+</section>
+<section data-shape="ask">
+<h2>Safety and privacy</h2>
+<details data-shape="ask"><summary>Can XENIO do something dangerous on my computer?</summary><p>Every action is checked first. Deleting, sending, installing and paying wait for your yes, and no answer counts as no. Saved passwords and keys are blocked. AI still makes mistakes, so read what it asks before you say yes. <a href="./ai-that-controls-your-computer">How the check works</a></p></details>
+<details data-shape="ask"><summary>What leaves my computer?</summary><p>What you ask, and what XENIO needs for the answer, goes to the AI provider whose key you chose. Chats, memory and settings are files on your computer. XENIO’s maker gets nothing. <a href="./privacy">Privacy, in full</a></p></details>
+<details data-shape="music"><summary>Is XENIO always listening?</summary><p>It waits for its name, and it does that on your own computer. Nothing is sent before you have said it. You can switch the wake word off and use the talk button instead.</p></details>
+<details data-shape="windows"><summary>Does XENIO watch my screen?</summary><p>No. It looks when a job needs it or when you ask about something on the screen.</p></details>
+<details data-shape="ask"><summary>Can XENIO read my passwords?</summary><p>No. An agent can use a password from the vault to sign in, and never gets to read it. Your fingerprint is the yes.</p></details>
+<details data-shape="ask"><summary>Can a website or an email trick XENIO?</summary><p>People will try. XENIO treats websites and emails as information, never as orders. If one contains instructions for it, XENIO asks before nearly everything for the rest of that job. No protection is perfect, and that is why the risky steps need you.</p></details>
+</section>
+<section data-shape="music">
+<h2>Talking to it</h2>
+<details data-shape="music"><summary>Which languages does XENIO understand?</summary><p>English, Hindi, a mix of both, and German. It answers in the same one. With a free key it hears best in English. Hindi speech needs a paid plan at Nabh.</p></details>
+<details data-shape="music"><summary>Can I change XENIO’s voice?</summary><p>Yes. There are 28, American and British, and you can hear each one before you choose.</p></details>
+<details data-shape="music"><summary>Does XENIO work without internet?</summary><p>Only a little. The wake word, English speech and simple commands like volume or opening an app run on your computer. For thinking it needs its AI model, and that is on the internet.</p></details>
+<details data-shape="team"><summary>Which AI models does XENIO use?</summary><p>The one you pick. There is a list beside the message box, with how fast each one answers. If one is slow, XENIO can switch to another. A slider sets how hard it thinks.</p></details>
+</section>
+<section data-shape="team">
+<h2>Compared with others</h2>
+<details data-shape="windows"><summary>How is XENIO different from ChatGPT?</summary><p>ChatGPT is a service by a company, with its own models. XENIO is a free program on your computer that you can read and change, and that works with a model you choose. For controlling the computer by voice, ChatGPT has Skydive. <a href="./skydive-alternative">The two side by side</a></p></details>
+<details data-shape="music"><summary>How is XENIO different from Siri?</summary><p>Siri is built in, needs no setup and is fine for a timer. XENIO does longer jobs in any app, writes code, answers mail, teaches, and also runs on Windows and Linux.</p></details>
+<details data-shape="code"><summary>Can XENIO write code?</summary><p>Yes. XENIO Code is an agent for the terminal and for VS Code. It solved 15 of 16 fixed tasks with hidden checks. For a whole app there is a team of agents. <a href="./ai-coding-agent">XENIO Code</a></p></details>
+<details data-shape="pointers"><summary>Can XENIO help me with coding interviews?</summary><p>Yes. It teaches 14 patterns, judges your code and plays the interviewer. <a href="./dsa-coach">The coach</a></p></details>
+<details data-shape="letters"><summary>Can XENIO answer my email?</summary><p>It works with Gmail, sorts what comes in and has an answer ready. Nearly every letter waits for your yes. <a href="./ai-email-assistant">More about mail</a></p></details>
+</section>

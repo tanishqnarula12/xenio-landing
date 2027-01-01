@@ -1,0 +1,50 @@
+<!--
+title: An AI that controls your computer, and asks first: XENIO
+description: XENIO opens apps, clicks, types and arranges windows on Mac, Windows and Linux. How an AI can control your computer, how fast it is, and how it stays safe.
+name: AI computer control
+kind: answer
+order: 3
+shape: ask
+changed: 2027-01-01
+-->
+<h1>An AI that controls your computer, and asks first</h1>
+<p class="short">XENIO uses your computer the way you do: it opens apps, clicks, types, drags and arranges windows. You say what you want, by voice or in the chat. Anything risky waits for your yes.</p>
+<!-- install -->
+<section data-shape="windows">
+<h2>How it sees what is on the screen</h2>
+<p>Most tools of this kind take a picture of the screen and guess where the button is. XENIO first asks the system which buttons, fields and menus a window has. That is the same list a screen reader uses. So it knows a button by its name, and a click lands on the right thing or doesn’t happen.</p>
+<p>It looks at a picture only when there is no other way, for example for a chart or a drawing.</p>
+</section>
+<section data-shape="day">
+<h2>How fast it is</h2>
+<p>On a Mac there is a live mode called Reflex. It starts doing the first step while the next ones are still being written.</p>
+<dl class="facts"><div><dt>90 ms</dt><dd>from the start of the plan to the first action</dd></div><div><dt>2.3 s</dt><dd>for a whole short request</dd></div></dl>
+<p class="fine">Measured in XENIO’s own test app: 10 of 10 short tasks and 6 of 6 long ones, the long ones in 12 to 31 seconds. Real apps are harder, and some jobs there still need work.</p>
+</section>
+<section data-shape="ask">
+<h2>What keeps it safe</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">It wants to</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><th scope="row">Read a file, look up the time, search</th><td>It just does it</td></tr>
+<tr><th scope="row">Create a file, type into a field</th><td>It just does it</td></tr>
+<tr><th scope="row">Delete, send, install, push code</th><td>It asks you, yes or no</td></tr>
+<tr><th scope="row">Pay, change a password or account</th><td>You have to say “confirm”</td></tr>
+<tr><th scope="row">Open saved keys and passwords</th><td>Blocked, always</td></tr>
+</tbody></table></div>
+<p>No answer counts as no. Websites and emails are treated as information, never as orders, and if one tries to give XENIO instructions, it becomes more careful for the rest of that job.</p>
+<figure><img src="./img/approvals.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Approvals page: one request to move a file to the Trash, with buttons to allow it once, allow it for this task, or decline"><figcaption>The Approvals page. A request you ignore runs out by itself.</figcaption></figure>
+</section>
+<section data-shape="meeting">
+<h2>You can always stop it</h2>
+<p>On a Mac, XENIO moves a black cursor of its own, so you see what is its work and what is yours. Press Esc or move your mouse, and it pauses.</p>
+</section>
+<section data-shape="code">
+<h2>Where it works</h2>
+<ul>
+<li><b>Mac:</b> everything, including the live cursor. Apple silicon and macOS 26 or later. <a href="./voice-assistant-for-mac">More about the Mac</a></li>
+<li><b>Windows 10 and 11:</b> apps, mouse, keyboard and windows. <a href="./voice-assistant-for-windows">More about Windows</a></li>
+<li><b>Linux:</b> the same with an Xorg session. On Wayland no program may click in another one’s window. <a href="./voice-assistant-for-linux">More about Linux</a></li>
+</ul>
+<p>The rules in full are in the <a href="https://github.com/tanishqnarula12/Xenio/blob/main/docs/SECURITY_MODEL.md">security model</a>.</p>
+</section>

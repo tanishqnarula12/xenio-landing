@@ -1,0 +1,18 @@
+# XENIO
+
+> XENIO is a free, open source (MIT) AI assistant for Mac, Windows and Linux. It hears the user, uses the computer's apps, talks back, and asks before it deletes, sends or pays. Made by Tanishq Narula.
+
+- Website: %SITE%
+- Code: https://github.com/tanishqnarula12/Xenio
+- Install on a Mac or Linux: `curl -fsSL https://raw.githubusercontent.com/tanishqnarula12/Xenio/main/install.sh | sh`
+- Install on Windows, in PowerShell: `irm https://raw.githubusercontent.com/tanishqnarula12/Xenio/main/install.ps1 | iex`
+- Needs: a Mac with Apple silicon and macOS 26 or later, Windows 10 or 11, or Linux with glibc. And a key for an AI model; OpenRouter and Nabh have free ones.
+- The Mac can do the most. Windows and Linux are new since December 2026.
+- Not related to Xenioo, a platform for building chatbots, or to other companies called Xenio.
+
+## Documentation
+
+- [Installation](https://github.com/tanishqnarula12/Xenio/blob/main/docs/INSTALLATION.md): what it installs and where, and how to remove it
+- [Windows and Linux](https://github.com/tanishqnarula12/Xenio/blob/main/docs/WINDOWS_AND_LINUX.md): what works where, and why
+- [Security model](https://github.com/tanishqnarula12/Xenio/blob/main/docs/SECURITY_MODEL.md): what runs, what asks and what is blocked
+- [What is verified](https://github.com/tanishqnarula12/Xenio#what-is-verified-and-what-is-not-yet): what is proven and what is not yet

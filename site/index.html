@@ -1,10 +1,11 @@
 <!doctype html>
+<!-- changed: 2027-01-01 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>XENIO: the AI that uses your computer for you</title>
-<meta name="description" content="XENIO is an open source AI for Mac, Windows and Linux. It hears you, uses your apps, talks back, and asks before anything risky. One line installs it, and it is free to start.">
+<title>XENIO: the open source AI that uses your computer for you</title>
+<meta name="description" content="XENIO is an open source AI assistant for Mac, Windows and Linux. It hears you, uses your apps, talks back and asks before anything risky. Free to start.">
 <meta name="theme-color" content="#090a0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="XENIO: the AI that uses your computer for you">
@@ -15,9 +16,10 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Say it. It’s done. XENIO between the windows of a desktop">
 <link rel="canonical" href="%SITE%">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XENIO","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 26 or later, Windows 10, Windows 11, Linux","description":"An open source AI that hears you, uses your computer's apps, talks back, and asks before anything risky.","url":"%SITE%","image":"%SITE%img/share.jpg","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tanishq Narula","url":"https://github.com/tanishqnarula12"},"sameAs":["https://github.com/tanishqnarula12/Xenio"]}</script>
+<!-- data -->
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preload" href="./fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./site.css">
@@ -51,12 +53,12 @@
       <canvas class="matter" id="matter" aria-hidden="true"></canvas>
 
       <div class="hero" id="hero">
-        <h1 class="sr">Say it. It’s done.</h1>
+        <h1 class="sr">XENIO, the open source AI that uses your computer for you. Say it. It’s done.</h1>
         <div class="hero__tone" aria-hidden="true"><p class="hero__line"><span><b>Say it.</b></span><span><b>It’s done.</b></span></p></div>
         <div class="hero__tone" aria-hidden="true"><p class="hero__line"><span><b>Say it.</b></span><span><b>It’s done.</b></span></p></div>
         <div class="hero__row">
           <p class="hero__what">XENIO is an open source AI that uses your computer for you. It hears you, talks back, and asks before anything risky.</p>
-          <div class="install" data-install></div>
+          <!-- install -->
         </div>
         <div class="desk" aria-hidden="true">
           <div class="win win--day" data-win="day"><div class="win__box"><p class="win__bar"><u></u><u></u><u></u><span>Today</span></p><div class="day" data-press><p class="day__date"><span id="weekday">Sunday</span><b id="date">27</b></p><ul><li><b>10:00</b>Stand-up</li><li><b>18:00</b>Gym</li><li><b>23:59</b>Essay due</li></ul></div></div></div>
@@ -173,7 +175,7 @@
         <h2>One bug. One line. Tests pass.</h2>
         <p class="lead">A real session of XENIO Code. It reads your project, edits it as exact diffs and tells you what it checked.</p>
         <dl class="facts"><div><dt>15 of 16</dt><dd>fixed coding tasks solved, with hidden checks</dd></div><div><dt>20 s</dt><dd>median time for one task</dd></div></dl>
-        <a class="link link--go" href="https://github.com/tanishqnarula12/Xenio#xenio-code">See XENIO Code on GitHub</a>
+        <a class="link link--go" href="./ai-coding-agent">More about XENIO Code</a>
       </div>
       <div class="term" id="term" role="img" aria-label="A real XENIO Code session: it reads the project, finds that page 2 starts at the wrong place, changes one line and the test passes"></div>
     </div>
@@ -236,7 +238,7 @@
       <h2>What works on Mac, Windows and Linux</h2>
       <p class="lead">XENIO was born on a Mac. Windows and Linux are new, and this is what you get today.</p>
       <div class="table"><table>
-        <thead><tr><th scope="col"><span class="sr">Part</span></th><th scope="col">Mac</th><th scope="col">Windows</th><th scope="col">Linux</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr">Part</span></th><th scope="col"><a href="./voice-assistant-for-mac">Mac</a></th><th scope="col"><a href="./voice-assistant-for-windows">Windows</a></th><th scope="col"><a href="./voice-assistant-for-linux">Linux</a></th></tr></thead>
         <tbody>
           <tr><th scope="row">Voice, chat and “Hey XENIO”</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
           <tr><th scope="row">Uses your apps, mouse and windows</th><td>Yes</td><td>Yes</td><td>Yes, on X11</td></tr>
@@ -250,12 +252,25 @@
     </div>
   </section>
 
+  <section class="asks" id="questions">
+    <div class="wrap asks__in">
+      <h2>People ask</h2>
+      <div>
+        <details><summary>Is XENIO free?</summary><p>Yes. XENIO costs nothing and has no account. It needs a key for an AI model, and OpenRouter and Nabh both have a free one without a credit card. Stronger models cost money, and you pay that to them.</p></details>
+        <details><summary>Is it safe to let an AI use my computer?</summary><p>Every action is checked first. Deleting, sending, installing and paying wait for your yes, and no answer counts as no. <a href="./ai-that-controls-your-computer">How the check works</a></p></details>
+        <details><summary>What leaves my computer?</summary><p>What you ask, and what XENIO needs for the answer, goes to the AI provider whose key you chose. Chats and memory are files on your computer. XENIO’s maker gets nothing. <a href="./privacy">Privacy, in full</a></p></details>
+        <details><summary>Is it like Jarvis?</summary><p>It’s the same idea: you talk, it does the thing and answers. It doesn’t run your house, and it is made by one student. <a href="./open-source-jarvis">What is real today</a></p></details>
+        <details><summary>Is it an alternative to OpenAI’s Skydive?</summary><p>On a Mac, yes: Reflex controls the screen live by voice, and it is open source. Skydive has the stronger model. <a href="./skydive-alternative">The two side by side</a></p></details>
+        <a class="link link--go" href="./questions">All questions</a>
+      </div>
+    </div>
+  </section>
 
   <section class="last" id="install">
     <div class="last__figure" id="slot-last" aria-hidden="true"></div>
     <div class="last__in">
       <h2>Now tell it what to do.</h2>
-      <div class="install" data-install></div>
+      <!-- install -->
       <ol class="three"><li><b>Paste it</b> in your terminal. No password, no credit card.</li><li><b>Pick a free key</b> when it asks. That is the only question.</li><li><b>Say “Hey XENIO”</b> and tell it what to do.</li></ol>
       <a class="git" href="https://github.com/tanishqnarula12/Xenio"><svg aria-hidden="true"><use href="#i-github"/></svg><span>github.com/tanishqnarula12/<b>Xenio</b></span><em>Read the code, give it a star</em></a>
     </div>

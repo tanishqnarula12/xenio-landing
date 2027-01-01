@@ -1,0 +1,48 @@
+<!--
+title: XENIO Code: an open source AI coding agent for your terminal
+description: XENIO Code reads your project, edits it as exact diffs and runs your tests in a sandbox. In the terminal and in VS Code, Cursor and Windsurf. Free, MIT licensed.
+name: XENIO Code, the coding agent
+kind: answer
+order: 8
+shape: code
+changed: 2027-01-01
+-->
+<h1>An open source coding agent for your terminal</h1>
+<p class="short">XENIO Code reads your project, changes it as exact diffs, runs your tests in a sandbox, and tells you what it changed and what it checked. It works in the terminal and in your editor, with a model key of your own.</p>
+<pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/tanishqnarula12/Xenio/main/install.sh | sh -s -- --code-only
+cd your-project
+xenio code</code></pre>
+<p class="fine">For Mac and Linux, and without the rest of XENIO. On Windows it comes with <a href="./voice-assistant-for-windows">the whole XENIO</a>.</p>
+<section data-shape="code">
+<h2>What a session looks like</h2>
+<figure><img src="./img/code-terminal.webp" width="1600" height="1390" loading="lazy" decoding="async" alt="XENIO Code in a terminal: it reads pager.py, finds that page 2 starts at the wrong place, changes one line, and the tests pass"><figcaption>A real session. “Page 2 of the pager shows the wrong items. Fix it.”</figcaption></figure>
+</section>
+<section data-shape="pointers">
+<h2>How good is it?</h2>
+<dl class="facts"><div><dt>15 of 16</dt><dd>fixed tasks solved, with the default model</dd></div><div><dt>20 s</dt><dd>median time for one task</dd></div></dl>
+<p>The tasks are in the repository, so you can run them yourself. Half of them are hard on purpose: a test that fails only sometimes, a missing <code>await</code>, a bug that is not where the test points. Each has a hidden check the agent never sees, and weakening a test counts as failing.</p>
+</section>
+<section data-shape="ask">
+<h2>You decide how free it is</h2>
+<ul>
+<li><b>Manual</b> asks before each change.</li>
+<li><b>Accept edits</b> lets it edit, and still asks before commands.</li>
+<li><b>Plan</b> only reads and writes you a plan.</li>
+<li><b>Auto</b> works through the job and still asks before deleting a file.</li>
+</ul>
+<p>Shift and Tab switch between them, and <code>/rewind</code> takes you back.</p>
+</section>
+<section data-shape="windows">
+<h2>Where the commands run</h2>
+<p>On a Mac they run in Apple’s sandbox, on Linux in bubblewrap: no network, your home folder out of reach, and limits on memory and processes. Windows has no sandbox that XENIO has tested, so there every command waits for your yes.</p>
+</section>
+<section data-shape="team">
+<h2>What it knows how to use</h2>
+<ul>
+<li>Files with <code>@</code>, your selection in the editor, and pasted screenshots.</li>
+<li>Helpers that work on parts of the job side by side.</li>
+<li>Skills, hooks, MCP servers and your own slash commands.</li>
+<li><code>/team</code> for a bigger job. It goes to <a href="./ai-agent-team">a team of agents</a>, and one diff comes back.</li>
+</ul>
+<p>The extension for VS Code, Cursor, Antigravity and Windsurf installs from <a href="https://github.com/tanishqnarula12/Xenio/releases">the releases on GitHub</a>. It is not in the marketplaces yet. <a href="https://github.com/tanishqnarula12/Xenio/blob/main/evals/code/README.md">The 16 tasks</a></p>
+</section>
