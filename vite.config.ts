@@ -40,8 +40,8 @@ const APP = {
   author: { "@id": `${SITE}#maker` }, publisher: { "@id": `${SITE}#xenio` }, sameAs: [REPO],
 };
 const ABOUT = [
-  { "@type": "WebSite", "@id": `${SITE}#site`, url: SITE, name: "XENIO", alternateName: ["XENIO AI", "xenio.site"], inLanguage: "en", publisher: { "@id": `${SITE}#xenio` } },
-  { "@type": "Organization", "@id": `${SITE}#xenio`, name: "XENIO", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}logo.png`, width: 512, height: 512 }, description: "An open source project: an AI assistant that uses your computer for you.", founder: { "@id": `${SITE}#maker` }, sameAs: [REPO] },
+  { "@type": "WebSite", "@id": `${SITE}#site`, url: SITE, name: "XENIO", alternateName: ["XENIO AI", "Xenio", "xenio.site"], inLanguage: "en", publisher: { "@id": `${SITE}#xenio` } },
+  { "@type": "Organization", "@id": `${SITE}#xenio`, name: "XENIO", alternateName: ["XENIO AI", "Xenio"], url: SITE, logo: { "@type": "ImageObject", url: `${SITE}logo.png`, width: 512, height: 512 }, description: "An open source project: an AI assistant that uses your computer for you.", founder: { "@id": `${SITE}#maker` }, sameAs: [REPO] },
   { "@type": "Person", "@id": `${SITE}#maker`, name: "Tanishq Narula", url: "https://tanishqnarula.dev", sameAs: ["https://github.com/tanishqnarula12"] },
 ];
 const data = (graph: object[]) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
